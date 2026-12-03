@@ -1,1 +1,0 @@
-</main><footer class="rodape"><div><strong>Universidade Houdini.</strong><p>A arte de tornar o impossível possível.</p></div><span>Universidade fictícia · Projeto acadêmico</span></footer></body></html>

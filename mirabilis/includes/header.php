@@ -1,8 +1,0 @@
-<?php require_once __DIR__.'/funcoes.php'; $raiz=$raiz??''; $atual=$titulo??''; $restrita=!empty($_SESSION['admin_id']) && str_contains($_SERVER['SCRIPT_NAME']??'', '/admin/'); $login=$atual==='Acesso administrativo'; ?>
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($atual) ?> · Universidade Houdini</title><link rel="stylesheet" href="<?= $raiz ?>assets/css/style.css"></head><body class="<?= $restrita?'admin':($login?'login':'publica') ?>"><a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="topo"><div class="topo-inner"><a class="logo" href="<?= $raiz ?>index.php"><span class="brandmark">H</span><span>Houdini<small><?= $restrita?'SECRETARIA ACADÊMICA':'UNIVERSIDADE DE ARTES PERFORMÁTICAS' ?></small></span></a><nav aria-label="Navegação principal">
-<?php if($restrita): ?>
-<?php foreach(['Painel'=>'dashboard.php','Artistas'=>'artistas/index.php','Especialidades'=>'cursos/index.php'] as $nome=>$url): ?><a href="<?= $raiz.'admin/'.$url ?>" <?= $atual===$nome?'aria-current="page"':'' ?>><?= e($nome) ?></a><?php endforeach; ?>
-<a href="<?= $raiz ?>index.php">Portal público</a><form method="post" action="<?= $raiz ?>admin/logout.php"><?= csrf_campo() ?><button class="nav-exit">Sair</button></form>
-<?php else: ?><a href="<?= $raiz ?>index.php#origem">Origem</a><a href="<?= $raiz ?>index.php#historia">História</a><a href="<?= $raiz ?>index.php#proposito">Propósito</a><a href="<?= $raiz ?>index.php#formacao">Formação</a><a class="access-link" href="<?= $raiz ?>admin/login.php">Área administrativa</a><?php endif; ?>
-</nav></div></header><main id="conteudo" class="conteudo">
